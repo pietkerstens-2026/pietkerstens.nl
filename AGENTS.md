@@ -32,7 +32,8 @@ website itself, without references to a previous website, a copy, or a migration
   entities or Markdown substitutions that render as em dashes. Use a comma,
   colon, parentheses, or a separate sentence instead.
 - Each artwork: `content/artworks/<slug>/index.md` and its image in the same folder.
-- Required fields: title, weight, material, dimensions, image, alt.
+- Required fields: title, weight, image, alt. Add a category when the artwork belongs on a category page.
+- Material and dimensions are optional. Add them only when the owner provides those details.
 - Lower weight appears earlier. Desktop columns distribute sorted artworks by index
   modulo four. Preserve existing metadata unless asked.
 - Start a new artwork with `hugo new content artworks/<slug> --kind artworks`,

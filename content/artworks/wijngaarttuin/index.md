@@ -1,5 +1,6 @@
 ---
 title: "Wijngaarttuin, Haarlem"
+category: "kunst"
 weight: 9
 material: "Acryl op papier"
 dimensions: "15cm x 20cm"

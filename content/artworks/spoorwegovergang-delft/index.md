@@ -1,5 +1,6 @@
 ---
 title: "Spoorwegovergang Phoenixstraat, Delft"
+category: "kunst"
 weight: 10
 material: "Acryl op papier"
 dimensions: "30cm x 20cm"

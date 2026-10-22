@@ -1,5 +1,6 @@
 ---
 title: "Heilige Stede, Rokin, Amsterdam"
+category: "kunst"
 weight: 8
 material: "Pen en potlood op papier"
 dimensions: "20cm x 20cm"

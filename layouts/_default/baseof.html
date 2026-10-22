@@ -13,7 +13,7 @@
   <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
   {{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">{{ end }}
 </head>
-<body>
+<body style="--hero-image:url('{{ "images/stadskaart-achtergrond.png" | relURL }}')">
   <a class="skip-link" href="#main">Naar inhoud</a>
   <header class="site-header">
     <a href="{{ site.Home.RelPermalink }}" aria-label="Piet Kerstens: home"><img class="logo" src="{{ "images/logo.png" | relURL }}" width="50" height="50" alt="PK"></a>

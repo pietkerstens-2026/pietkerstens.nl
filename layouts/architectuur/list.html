@@ -1,0 +1,7 @@
+{{ define "main" }}
+<section class="category-page">
+  {{ partial "category-nav.html" . }}
+  <h1 class="visually-hidden">{{ .Title }}</h1>
+  {{ partial "artwork-gallery.html" (dict "group" "architectuur") }}
+</section>
+{{ end }}
