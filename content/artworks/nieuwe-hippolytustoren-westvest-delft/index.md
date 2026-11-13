@@ -4,8 +4,6 @@ category: "architectuur"
 weight: 18
 image: "render.jpg"
 alt: "Render van een nieuwe woontoren naast een historisch gebouw aan de Westvest in Delft"
-description: >-
-  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
 additional_images:
   - image: "westvest-concept-board.jpg"
     alt: "Conceptbord met de voormalige Hippolytuskerk, ontwerpprincipes en de nieuwe toren aan de Westvest"

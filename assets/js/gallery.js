@@ -162,7 +162,7 @@
     image.alt = item.querySelector('img').alt;
     dialog.querySelector('#lightbox-title').textContent = item.dataset.title;
     const details = dialog.querySelector('.lightbox-description');
-    details.textContent = item.dataset.description || 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.';
+    details.textContent = item.dataset.description ?? '';
     const extraImages = dialog.querySelector('.lightbox-extra-images');
     const extraContent = item.querySelector('.artwork-extra-images');
     extraImages.replaceChildren(...[...(extraContent?.children || [])].map(element => element.cloneNode(true)));
