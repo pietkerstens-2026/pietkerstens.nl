@@ -3,17 +3,43 @@
   const homeGallery = hero?.parentElement.querySelector('.gallery');
   if (homeGallery) {
     const columns = [...homeGallery.querySelectorAll('.gallery-column')];
-    const artworks = [...homeGallery.querySelectorAll('[data-gallery-item]')];
-    for (let index = artworks.length - 1; index > 0; index -= 1) {
+    const homeArtworks = columns
+      .flatMap(column => [...column.querySelectorAll('[data-gallery-item]')])
+      .sort((a, b) => Number(a.dataset.order) - Number(b.dataset.order));
+    for (let index = homeArtworks.length - 1; index > 0; index -= 1) {
       const randomIndex = Math.floor(Math.random() * (index + 1));
-      [artworks[index], artworks[randomIndex]] = [artworks[randomIndex], artworks[index]];
+      [homeArtworks[index], homeArtworks[randomIndex]] = [homeArtworks[randomIndex], homeArtworks[index]];
     }
     columns.forEach(column => column.replaceChildren());
-    artworks.forEach((artwork, index) => {
-      artwork.dataset.order = index;
+    const columnLimit = Math.floor(homeArtworks.length / columns.length);
+    const extraColumnCount = homeArtworks.length % columns.length;
+    const columnLimits = columns.map(() => columnLimit);
+    const extraColumnOrder = columns.map((_, index) => index);
+    for (let index = extraColumnOrder.length - 1; index > 0; index -= 1) {
+      const randomIndex = Math.floor(Math.random() * (index + 1));
+      [extraColumnOrder[index], extraColumnOrder[randomIndex]] = [extraColumnOrder[randomIndex], extraColumnOrder[index]];
+    }
+    extraColumnOrder.slice(0, extraColumnCount).forEach(index => { columnLimits[index] += 1; });
+    const columnContents = columns.map(() => []);
+    const columnHeights = columns.map(() => 0);
+    const columnWidth = columns[0]?.getBoundingClientRect().width || 1;
+
+    homeArtworks.forEach((artwork, index) => {
+      const availableColumns = columns
+        .map((_, columnIndex) => columnIndex)
+        .filter(columnIndex => columnContents[columnIndex].length < columnLimits[columnIndex]);
+      const shortestHeight = Math.min(...availableColumns.map(columnIndex => columnHeights[columnIndex]));
+      const shortestColumns = availableColumns.filter(columnIndex => columnHeights[columnIndex] <= shortestHeight + 0.5);
+      const columnIndex = shortestColumns[Math.floor(Math.random() * shortestColumns.length)];
+      columnContents[columnIndex].push(artwork);
       const image = artwork.querySelector('img');
+      const imageWidth = Number(image?.getAttribute('width')) || 1;
+      const imageHeight = Number(image?.getAttribute('height')) || 1;
+      columnHeights[columnIndex] += (imageHeight / imageWidth) * columnWidth + 16;
+
+      artwork.dataset.order = String(index);
+      columns[columnIndex].append(artwork);
       if (image) image.loading = index < 4 ? 'eager' : 'lazy';
-      columns[index % columns.length].append(artwork);
     });
   }
 
@@ -33,17 +59,6 @@
   }
 
   const categoryNav = document.querySelector('.category-links');
-  const categoryArtworks = [...document.querySelectorAll('.category-page [data-gallery-item]')];
-  if (categoryArtworks.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    for (let index = categoryArtworks.length - 1; index > 0; index -= 1) {
-      const randomIndex = Math.floor(Math.random() * (index + 1));
-      [categoryArtworks[index], categoryArtworks[randomIndex]] = [categoryArtworks[randomIndex], categoryArtworks[index]];
-    }
-    categoryArtworks.forEach((artwork, index) => {
-      artwork.style.setProperty('--pop-delay', `${index * 110}ms`);
-    });
-  }
-
   if (categoryNav) {
     categoryNav.addEventListener('click', async event => {
       const link = event.target.closest('a');
@@ -146,12 +161,11 @@
     image.src = item.dataset.image;
     image.alt = item.querySelector('img').alt;
     dialog.querySelector('#lightbox-title').textContent = item.dataset.title;
-    const material = dialog.querySelector('.lightbox-material');
-    const dimensions = dialog.querySelector('.lightbox-dimensions');
-    material.textContent = item.dataset.material ? `Materiaal: ${item.dataset.material}` : '';
-    material.hidden = !item.dataset.material;
-    dimensions.textContent = item.dataset.dimensions ? `Afmetingen: ${item.dataset.dimensions}` : '';
-    dimensions.hidden = !item.dataset.dimensions;
+    const details = dialog.querySelector('.lightbox-description');
+    details.textContent = item.dataset.description || 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.';
+    const extraImages = dialog.querySelector('.lightbox-extra-images');
+    const extraContent = item.querySelector('.artwork-extra-images');
+    extraImages.replaceChildren(...[...(extraContent?.children || [])].map(element => element.cloneNode(true)));
   }
   items.forEach((item, index) => item.addEventListener('click', event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
