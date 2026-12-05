@@ -12,4 +12,7 @@ description: >-
   Materiaal: Acryl op papier
 
   Formaat: 15 x 21 cm
+portfolio_year: 2024
+portfolio_format: "21 x 15 cm"
+portfolio_material: "Acryl op papier"
 ---

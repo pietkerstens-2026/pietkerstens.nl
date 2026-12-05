@@ -1,0 +1,3 @@
+{{ define "main" }}
+  {{ partial "portfolio-list.html" (dict "title" .Title "works" (partial "paintings.html" "tekeningen")) }}
+{{ end }}

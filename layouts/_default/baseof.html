@@ -13,14 +13,26 @@
   <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
   {{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">{{ end }}
 </head>
-<body style="--hero-image:url('{{ "images/stadskaart-achtergrond.png" | relURL }}')">
+<body>
   <a class="skip-link" href="#main">Naar inhoud</a>
-  <header class="site-header">
-    <a href="{{ site.Home.RelPermalink }}" aria-label="Piet Kerstens: home"><img class="logo" src="{{ "images/logo.png" | relURL }}" width="50" height="50" alt="PK"></a>
-    <div class="header-right">
-      {{ if where site.RegularPages "Section" "posts" }}<nav aria-label="Hoofdnavigatie"><a href="{{ site.Home.RelPermalink }}">Werk</a><a href="{{ with site.GetPage "/posts" }}{{ .RelPermalink }}{{ end }}">Blog</a></nav>{{ end }}
-      <div><a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a><br><a href="tel:{{ site.Params.phoneLink }}">{{ site.Params.phone }}</a></div>
+  {{ $portfolioPage := and .IsSection (in (slice "kunst" "schilderijen" "tekeningen" "architectuur") .Section) }}
+  <header class="site-header{{ if or .IsHome $portfolioPage }} home-header{{ end }}{{ if $portfolioPage }} portfolio-header{{ end }}">
+    {{ if or .IsHome $portfolioPage }}
+      {{ $drawing := (resources.Get "images/home-stadstekening.jpg").Resize "2400x webp q88" }}
+      <img class="home-header-drawing" src="{{ $drawing.RelPermalink }}" width="{{ $drawing.Width }}" height="{{ $drawing.Height }}" alt="Panoramische stadstekening met grachten, huizen en kerktorens">
+    {{ end }}
+    <div class="header-identity">
+      <a href="{{ site.Home.RelPermalink }}" aria-label="Piet Kerstens: home"><img class="logo" src="{{ "images/logo.png" | relURL }}" width="50" height="50" alt="PK"></a>
+      {{ if .IsHome }}<h1 class="site-name">{{ lower site.Title }}</h1>{{ else if not $portfolioPage }}<p class="site-name">{{ lower site.Title }}</p>{{ end }}
+      {{ if not (or .IsHome $portfolioPage) }}<a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>{{ end }}
     </div>
+    {{ if .IsHome }}
+      <div class="home-contact">
+        <h2>contact</h2>
+        <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>
+      </div>
+    {{ end }}
+    {{ if and (not $portfolioPage) (where site.RegularPages "Section" "posts") }}<nav aria-label="Hoofdnavigatie"><a href="{{ site.Home.RelPermalink }}">Werk</a><a href="{{ with site.GetPage "/posts" }}{{ .RelPermalink }}{{ end }}">Blog</a></nav>{{ end }}
   </header>
   <main id="main">{{ block "main" . }}{{ end }}</main>
 </body>

@@ -19,4 +19,6 @@ additional_images:
   - image: "westvest-internal-street-western-entrance.jpg"
     alt: "Interne straat op de eerste verdieping van de woontoren, gezien vanaf de westelijke entree"
     caption: "Internal street at first level, as seen from the western entrance"
+portfolio_year: 2024
+portfolio_project_title: "Westvest, Delft"
 ---

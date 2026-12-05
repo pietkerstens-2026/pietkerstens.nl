@@ -1,0 +1,9 @@
+{{ $works := slice }}
+{{ $drawings := slice "stadskaart" "bloemendaal-in-vogelvlucht" "chalet-in-verbier-zwitserland" "heilige-stede" "huizen-aan-de-gracht" }}
+{{ $showDrawings := eq . "tekeningen" }}
+{{ range (where (where site.RegularPages "Section" "artworks") "Params.category" "kunst").ByWeight.Reverse }}
+  {{ if eq $showDrawings (in $drawings .File.ContentBaseName) }}
+    {{ $works = $works | append . }}
+  {{ end }}
+{{ end }}
+{{ return (sort $works "Params.portfolio_year" "desc") }}

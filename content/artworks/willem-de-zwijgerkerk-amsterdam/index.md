@@ -18,4 +18,6 @@ additional_images:
     alt: "Zijaanzicht van het interieur van de kerk met glas-in-loodramen en kerkbanken"
     caption: "Performance space with the church above"
     layout: "half"
+portfolio_year: 2025
+portfolio_project_title: "Willem de Zwijgerkerk, Amsterdam"
 ---

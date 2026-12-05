@@ -11,4 +11,7 @@ description: |-
 
   Materiaal: Pen, potlood en marker op papier
   Formaat: 29,7 x 21 cm
+portfolio_year: 2022
+portfolio_format: "21 x 29,7 cm"
+portfolio_material: "Pen, potlood en marker op papier"
 ---

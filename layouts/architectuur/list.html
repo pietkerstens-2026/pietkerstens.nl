@@ -1,7 +1,4 @@
 {{ define "main" }}
-<section class="category-page">
-  {{ partial "category-nav.html" . }}
-  <h1 class="visually-hidden">{{ .Title }}</h1>
-  {{ partial "artwork-gallery.html" (dict "group" "architectuur") }}
-</section>
+  {{ $works := (where (where site.RegularPages "Section" "artworks") "Params.category" "architectuur").ByWeight }}
+  {{ partial "portfolio-list.html" (dict "title" .Title "works" $works) }}
 {{ end }}

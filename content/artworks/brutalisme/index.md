@@ -2,6 +2,8 @@
 title: "Revisiting brutalist architecture"
 category: "architectuur"
 weight: 1
+portfolio_year: 2025
+portfolio_project_title: Expanding brutalist architecture
 image: "painting.png"
 alt: "Brutalistische woongebouwen met bomen langs een brede straat"
 description: |-

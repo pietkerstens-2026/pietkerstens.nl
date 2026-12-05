@@ -1,7 +1,3 @@
 {{ define "main" }}
-<section class="category-page">
-  {{ partial "category-nav.html" . }}
-  <h1 class="visually-hidden">{{ .Title }}</h1>
-  {{ partial "artwork-gallery.html" (dict "group" "kunst") }}
-</section>
+  {{ partial "portfolio-list.html" (dict "title" .Title "works" (partial "paintings.html" "schilderijen")) }}
 {{ end }}

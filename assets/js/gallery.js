@@ -1,62 +1,29 @@
 (() => {
-  const hero = document.querySelector('.home-hero');
-  const homeGallery = hero?.parentElement.querySelector('.gallery');
-  if (homeGallery) {
-    const columns = [...homeGallery.querySelectorAll('.gallery-column')];
-    const homeArtworks = columns
-      .flatMap(column => [...column.querySelectorAll('[data-gallery-item]')])
-      .sort((a, b) => Number(a.dataset.order) - Number(b.dataset.order));
-    for (let index = homeArtworks.length - 1; index > 0; index -= 1) {
-      const randomIndex = Math.floor(Math.random() * (index + 1));
-      [homeArtworks[index], homeArtworks[randomIndex]] = [homeArtworks[randomIndex], homeArtworks[index]];
-    }
-    columns.forEach(column => column.replaceChildren());
-    const columnLimit = Math.floor(homeArtworks.length / columns.length);
-    const extraColumnCount = homeArtworks.length % columns.length;
-    const columnLimits = columns.map(() => columnLimit);
-    const extraColumnOrder = columns.map((_, index) => index);
-    for (let index = extraColumnOrder.length - 1; index > 0; index -= 1) {
-      const randomIndex = Math.floor(Math.random() * (index + 1));
-      [extraColumnOrder[index], extraColumnOrder[randomIndex]] = [extraColumnOrder[randomIndex], extraColumnOrder[index]];
-    }
-    extraColumnOrder.slice(0, extraColumnCount).forEach(index => { columnLimits[index] += 1; });
-    const columnContents = columns.map(() => []);
-    const columnHeights = columns.map(() => 0);
-    const columnWidth = columns[0]?.getBoundingClientRect().width || 1;
-
-    homeArtworks.forEach((artwork, index) => {
-      const availableColumns = columns
-        .map((_, columnIndex) => columnIndex)
-        .filter(columnIndex => columnContents[columnIndex].length < columnLimits[columnIndex]);
-      const shortestHeight = Math.min(...availableColumns.map(columnIndex => columnHeights[columnIndex]));
-      const shortestColumns = availableColumns.filter(columnIndex => columnHeights[columnIndex] <= shortestHeight + 0.5);
-      const columnIndex = shortestColumns[Math.floor(Math.random() * shortestColumns.length)];
-      columnContents[columnIndex].push(artwork);
-      const image = artwork.querySelector('img');
-      const imageWidth = Number(image?.getAttribute('width')) || 1;
-      const imageHeight = Number(image?.getAttribute('height')) || 1;
-      columnHeights[columnIndex] += (imageHeight / imageWidth) * columnWidth + 16;
-
-      artwork.dataset.order = String(index);
-      columns[columnIndex].append(artwork);
-      if (image) image.loading = index < 4 ? 'eager' : 'lazy';
+  document.querySelectorAll('.portfolio-project-toggle').forEach(button => {
+    const panel = document.getElementById(button.getAttribute('aria-controls'));
+    button.addEventListener('click', () => {
+      button.setAttribute('aria-expanded', String(panel.hidden));
+      panel.hidden = !panel.hidden;
     });
-  }
+  });
 
-  if (hero && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    let framePending = false;
-    const moveBackground = () => {
-      hero.style.setProperty('--hero-shift', `${window.scrollY * 0.35}px`);
-      framePending = false;
-    };
-    window.addEventListener('scroll', () => {
-      if (!framePending) {
-        framePending = true;
-        window.requestAnimationFrame(moveBackground);
-      }
-    }, { passive: true });
-    moveBackground();
-  }
+  document.querySelectorAll('.painting-grid').forEach(paintingGrid => {
+    paintingGrid.addEventListener('wheel', event => {
+      if (!event.cancelable || event.ctrlKey || event.shiftKey) return;
+
+      const mode = event.deltaMode;
+      const verticalDelta = event.deltaY;
+      if (Math.abs(verticalDelta) <= Math.abs(event.deltaX)) return;
+
+      const scale = mode === 1 ? 16 : mode === 2 ? paintingGrid.clientWidth : 1;
+      const maxScroll = paintingGrid.scrollWidth - paintingGrid.clientWidth;
+      const nextScroll = Math.max(0, Math.min(maxScroll, paintingGrid.scrollLeft + verticalDelta * scale));
+      if (Math.abs(nextScroll - paintingGrid.scrollLeft) < 1) return;
+
+      event.preventDefault();
+      paintingGrid.scrollLeft = nextScroll;
+    }, { passive: false });
+  });
 
   const categoryNav = document.querySelector('.category-links');
   if (categoryNav) {
@@ -74,77 +41,7 @@
       categoryPage?.classList.add('is-fading');
       await new Promise(resolve => window.setTimeout(resolve, 300));
 
-      if (hero) {
-        const header = document.querySelector('.site-header');
-        const divider = document.querySelector('.gallery-divider');
-        const navRect = categoryNav.getBoundingClientRect();
-        const headerBottom = header.getBoundingClientRect().bottom + window.scrollY;
-        const navTargetTop = headerBottom + 36;
-        const dividerRect = divider.getBoundingClientRect();
-        const dividerTargetTop = navTargetTop + navRect.height + 40;
-        document.body.classList.add('is-transitioning');
-
-        if (typeof categoryNav.animate === 'function' && divider) {
-          const options = { duration: 850, easing: 'cubic-bezier(.2,.75,.25,1)', fill: 'forwards' };
-          const animations = [
-            categoryNav.animate([
-              { transform: 'translateY(0)' },
-              { transform: `translateY(${navTargetTop - navRect.top}px)` }
-            ], options),
-            divider.animate([
-              { transform: 'translateY(0)' },
-              { transform: `translateY(${dividerTargetTop - dividerRect.top}px)` }
-            ], options)
-          ];
-          await Promise.all(animations.map(animation => animation.finished.catch(() => {})));
-        } else {
-          await new Promise(resolve => window.setTimeout(resolve, 850));
-        }
-      }
       window.location.assign(destination.href);
-    });
-  }
-
-  const homeLink = document.querySelector('.category-page')
-    ? document.querySelector('.site-header a[aria-label="Piet Kerstens: home"]')
-    : null;
-  if (homeLink) {
-    homeLink.addEventListener('click', async event => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      event.preventDefault();
-
-      const gallery = document.querySelector('.gallery');
-      const categoryPage = document.querySelector('.category-page');
-      const categoryNav = document.querySelector('.category-links');
-      const divider = document.querySelector('.gallery-divider');
-      gallery?.classList.add('is-fading');
-      categoryPage?.classList.add('is-fading');
-      await new Promise(resolve => window.setTimeout(resolve, 300));
-
-      const navRect = categoryNav.getBoundingClientRect();
-      const dividerRect = divider.getBoundingClientRect();
-      const navTargetTop = window.innerHeight - 210;
-      const dividerTargetTop = navTargetTop + navRect.height + 56;
-      document.body.classList.add('is-returning');
-
-      if (typeof categoryNav.animate === 'function' && divider) {
-        const options = { duration: 850, easing: 'cubic-bezier(.2,.75,.25,1)', fill: 'forwards' };
-        const animations = [
-          categoryNav.animate([
-            { transform: 'translateY(0)' },
-            { transform: `translateY(${navTargetTop - navRect.top}px)` }
-          ], options),
-          divider.animate([
-            { transform: 'translateY(0)' },
-            { transform: `translateY(${dividerTargetTop - dividerRect.top}px)` }
-          ], options)
-        ];
-        await Promise.all(animations.map(animation => animation.finished.catch(() => {})));
-      } else {
-        await new Promise(resolve => window.setTimeout(resolve, 850));
-      }
-      window.location.assign(homeLink.href);
     });
   }
 

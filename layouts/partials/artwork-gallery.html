@@ -9,6 +9,7 @@
   {{ $artworks = $filtered }}
   {{ if eq $group "kunst" }}{{ $artworks = $artworks.Reverse }}{{ end }}
 {{ end }}
+{{ if isset . "artworks" }}{{ $artworks = .artworks }}{{ end }}
 <div class="gallery-divider" aria-hidden="true"></div>
 <div class="gallery" aria-label="Kunstwerken">
   {{ range seq 0 3 }}

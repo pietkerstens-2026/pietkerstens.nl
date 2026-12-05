@@ -1,8 +1,43 @@
 {{ define "main" }}
-<section class="home-hero" style="--hero-image:url('{{ "images/stadskaart-achtergrond.png" | relURL }}')" aria-label="Stadsgezicht">
-  <h1>Piet Kerstens</h1>
-</section>
-{{ partial "category-nav.html" . }}
-<h1 class="visually-hidden">{{ site.Title }}: Architecturale Tekeningen</h1>
-{{ partial "artwork-gallery.html" (dict "group" "") }}
+<div class="home-portfolio">
+  <section class="portfolio-band" aria-label="Schilderijen">
+    <div class="painting-feature">
+      <div class="painting-grid">
+        {{ range partial "paintings.html" "schilderijen" }}
+          {{ $work := . }}
+          {{ with .Resources.GetMatch .Params.image }}
+            {{ $image := .Resize "x480 webp q85" }}
+            <img src="{{ $image.RelPermalink }}" alt="{{ $work.Title }}" width="{{ $image.Width }}" height="{{ $image.Height }}" loading="lazy">
+          {{ end }}
+        {{ end }}
+      </div>
+    </div>
+    <a class="portfolio-label" href="{{ (site.GetPage "/kunst").RelPermalink }}">schilderijen</a>
+  </section>
+  <section class="portfolio-band" aria-label="Tekeningen">
+    <div class="drawing-feature">
+      {{ $cityDrawing := site.GetPage "/artworks/stadskaart" }}
+      {{ with $cityDrawing.Resources.GetMatch $cityDrawing.Params.image }}
+        <img src="{{ .RelPermalink }}" alt="" class="drawing-crop">
+      {{ end }}
+    </div>
+    <a class="portfolio-label" href="{{ (site.GetPage "/tekeningen").RelPermalink }}">tekeningen</a>
+  </section>
+  <section class="portfolio-band portfolio-band--last" aria-label="Architectuur">
+    <div class="architecture-work">
+      {{ with site.GetPage "/artworks/gevelontwerp-vakantiehuis-baksteen" }}
+        {{ $work := . }}
+        {{ with .Resources.GetMatch .Params.image }}
+          {{ $image := .Resize "2400x webp q88" }}
+          <div class="architecture-crop">
+            <img src="{{ $image.RelPermalink }}" alt="{{ $work.Title }}" width="{{ $image.Width }}" height="{{ $image.Height }}" loading="lazy">
+          </div>
+        {{ end }}
+      {{ end }}
+      {{ $overview := (resources.Get "images/architectuur-vogelvlucht.jpg").Resize "1334x webp q88" }}
+      <img class="architecture-overview" src="{{ $overview.RelPermalink }}" alt="Vogelvluchttekening van woningen rond een groen binnengebied" width="{{ $overview.Width }}" height="{{ $overview.Height }}" loading="lazy">
+    </div>
+    <a class="portfolio-label" href="{{ (site.GetPage "/architectuur").RelPermalink }}">architectuur</a>
+  </section>
+</div>
 {{ end }}

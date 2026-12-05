@@ -25,4 +25,6 @@ additional_images:
   - image: "housing-layout-plan-rotated.jpg"
     alt: "Plattegrond van de woningen en de gedeelde buitenruimte"
     caption: "Plattegronden 1e verdieping, passage - Polslandstraat"
+portfolio_year: 2021
+portfolio_project_title: "Verdichtende woningbouw Tarwewijk, Rotterdam"
 ---

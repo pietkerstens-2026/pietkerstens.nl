@@ -7,8 +7,6 @@ enableRobotsTXT: true
 disableKinds: [taxonomy, term]
 params:
   description: Piet Kerstens - Architecturale Tekeningen
-  email: pietjk@hotmail.nl
-  phone: +31 6 28169720
-  phoneLink: +31628169720
+  email: pietkerstens88@gmail.com
 permalinks:
   posts: /blog/:slug/

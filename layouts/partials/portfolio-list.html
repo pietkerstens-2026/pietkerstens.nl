@@ -1,0 +1,56 @@
+<section class="portfolio-list">
+  <div class="portfolio-heading">
+    <a class="portfolio-back" href="{{ site.Home.RelPermalink }}" aria-label="Terug naar de homepage"><span aria-hidden="true">&lt;</span></a>
+    <h1 class="portfolio-title">{{ .title }}</h1>
+  </div>
+  {{ range .works }}
+    {{ $work := . }}
+    {{ $hasProjectDetails := and .Params.portfolio_project_title (or .Params.description .Content .Params.additional_images) }}
+    <article class="portfolio-entry">
+      {{ with .Resources.GetMatch .Params.image }}
+        {{ $image := .Fit "1400x1400 webp q88" }}
+        {{ $cropFacade := eq $work.File.ContentBaseName "gevelontwerp-vakantiehuis-baksteen" }}
+        {{ if $cropFacade }}<div class="architecture-crop">{{ end }}
+        <img src="{{ $image.RelPermalink }}" width="{{ $image.Width }}" height="{{ $image.Height }}" alt="{{ $work.Params.alt | default $work.Title }}" loading="lazy">
+        {{ if $cropFacade }}</div>{{ end }}
+      {{ else }}
+        {{ errorf "Missing artwork image for %s: %s" $work.File.Path $work.Params.image }}
+      {{ end }}
+      {{ if or .Params.portfolio_year .Params.portfolio_format .Params.portfolio_material .Params.portfolio_description .Params.portfolio_project_title }}
+        <div class="portfolio-details">
+          {{ with .Params.portfolio_year }}<p class="portfolio-year">{{ . }}</p>{{ end }}
+          {{ with .Params.portfolio_project_title }}
+            <div class="portfolio-project-heading">
+              <h2>{{ . }}</h2>
+              {{ if $hasProjectDetails }}
+              <button class="portfolio-project-toggle" type="button" aria-label="Details van {{ . }}" aria-expanded="false" aria-controls="project-{{ $work.File.ContentBaseName }}"></button>
+              {{ end }}
+            </div>
+          {{ end }}
+          {{ with .Params.portfolio_format }}<p>{{ . }}</p>{{ end }}
+          {{ with .Params.portfolio_material }}<p>{{ . }}</p>{{ end }}
+          {{ with .Params.portfolio_description }}<div>{{ . | markdownify }}</div>{{ end }}
+        </div>
+      {{ end }}
+      {{ if $hasProjectDetails }}
+        <div class="portfolio-project prose" id="project-{{ .File.ContentBaseName }}" hidden>
+          {{ with .Params.description }}{{ . | markdownify }}{{ end }}
+          {{ .Content }}
+          {{ range .Params.additional_images }}
+            {{ $extra := . }}
+            {{ with .text_before }}<div>{{ . | markdownify }}</div>{{ end }}
+            {{ with $work.Resources.GetMatch .image }}
+              <figure>
+                <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $extra.alt }}" loading="lazy">
+                {{ with $extra.caption }}<figcaption>{{ . }}</figcaption>{{ end }}
+              </figure>
+            {{ else }}
+              {{ errorf "Missing additional artwork image for %s: %s" $work.File.Path $extra.image }}
+            {{ end }}
+            {{ with .text_after }}<div>{{ . | markdownify }}</div>{{ end }}
+          {{ end }}
+        </div>
+      {{ end }}
+    </article>
+  {{ end }}
+</section>

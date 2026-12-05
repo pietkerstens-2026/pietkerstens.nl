@@ -12,4 +12,7 @@ description: >-
   Materiaal: Acryl op papier
 
   Formaat: 30 x 40 cm
+portfolio_year: 2025
+portfolio_format: "30 x 40 cm"
+portfolio_material: "Acryl op papier"
 ---
